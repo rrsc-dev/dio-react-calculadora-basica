@@ -12,6 +12,7 @@ const App = () => {
   const handleOnClear = () => {
     setCurrentNumber('')
     setFirstNumber('')
+    setOperation('')
   }
 
   const handleAddNUmber = (number) => {
@@ -21,10 +22,38 @@ const App = () => {
   const handleSumNumbers = () => {
     if (firstNUmber === '0') {
       setFirstNumber(String(currentNumber));
-      handleOnClear();
+      setCurrentNumber('0');
+      setOperation('+');
     } else {
       const sum = Number(firstNUmber) + Number(currentNumber);
       setCurrentNumber(String(sum));
+      setOperation('')
+    }
+  }
+
+  const handleMinusNumbers = () => {
+    if (firstNUmber === '0') {
+      setFirstNumber(String(currentNumber));
+      setCurrentNumber('0');
+      setOperation('-');
+    } else {
+      const sum = Number(firstNUmber) - Number(currentNumber);
+      setCurrentNumber(String(sum));
+      setOperation('')
+    }
+  }
+
+  const handleEquals = () => {
+    if (firstNUmber !== '0' && operation !== '' && currentNumber !== '0') {
+      switch(operation){
+        case '+':
+          handleSumNumbers();
+          break;
+        case '-':
+          handleMinusNumbers();
+          break;
+        default: break;
+      }
     }
   }
 
@@ -35,7 +64,7 @@ const App = () => {
         <Input value={currentNumber}/>
         <Row>
           <Button label="+" onClick={handleSumNumbers}/>
-          <Button label="-" onClick={() => handleAddNUmber('-')}/>
+          <Button label="-" onClick={handleMinusNumbers}/>
           <Button label="C" onClick={handleOnClear}/>
           <Button label="/" onClick={() => handleAddNUmber('/')}/>
         </Row>
@@ -55,7 +84,7 @@ const App = () => {
           <Button label="9" onClick={() => handleAddNUmber('9')}/>
           <Button label="0" onClick={() => handleAddNUmber('0')}/>
           <Button label="*" onClick={() => handleAddNUmber('*')}/>
-          <Button label="=" onClick={() => handleAddNUmber('=')}/>
+          <Button label="=" onClick={handleEquals}/>
         </Row>
         
       </Content>
