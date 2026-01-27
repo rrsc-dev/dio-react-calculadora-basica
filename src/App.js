@@ -27,7 +27,8 @@ const App = () => {
     } else {
       const sum = Number(firstNUmber) + Number(currentNumber);
       setCurrentNumber(String(sum));
-      setOperation('')
+      setOperation('');
+      setFirstNumber('0');
     }
   }
 
@@ -39,7 +40,8 @@ const App = () => {
     } else {
       const sum = Number(firstNUmber) - Number(currentNumber);
       setCurrentNumber(String(sum));
-      setOperation('')
+      setOperation('');
+      setFirstNumber('0');
     }
   }
 
