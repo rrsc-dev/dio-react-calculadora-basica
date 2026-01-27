@@ -44,7 +44,7 @@ const App = () => {
   }
 
   const handleEquals = () => {
-    if (firstNUmber !== '0' && operation !== '' && currentNumber !== '0') {
+    if (firstNUmber !== '0' && operation !== '') {
       switch(operation){
         case '+':
           handleSumNumbers();
